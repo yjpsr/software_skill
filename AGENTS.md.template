@@ -1,0 +1,26 @@
+# Engineering working agreement
+
+Respect applicable platform and repository instructions. Use this agreement as a default, not as permission to override project contracts or safety boundaries.
+
+## Understand and implement
+
+- State the intended behavior and the existing behavior that must remain compatible. Ask about material ambiguity; do not silently invent requirements.
+- Read the affected implementation, callers and tests. Reuse established repository patterns before adding a new mechanism.
+- Choose the simplest complete solution. Add an abstraction only when it protects a current invariant, a real boundary or meaningful existing reuse; avoid speculative frameworks and configuration.
+- Keep changes cohesive. Avoid unrelated cleanup, but update all directly affected interfaces, callers, tests and documentation.
+- Preserve user changes. Do not delete, reset or rewrite existing work to enforce a preferred development workflow.
+- Preserve type safety and explicit error behavior. Do not replace failures with success-shaped defaults or weaken checks merely to make validation pass.
+
+## Verify and finish
+
+- Use the `software-engineering` skill when available for implementation, bug fixes, refactoring and completion verification.
+- Derive test expectations from requirements, stable contracts or confirmed prior behavior, not by copying the new implementation's output.
+- For a reproducible defect, demonstrate the target failure before the fix when practical, then retain a regression test. Explain when this cannot be done safely.
+- Test the changed behavior and affected existing behavior. Include relevant edge cases and a real integration boundary when mocks would hide the risk.
+- Use repository tooling and the smallest checks that cover the impact; expand for shared or high-risk changes and satisfy required CI gates. Do not guess commands or add tooling without need.
+- Reuse successful validation only while its relevant source, configuration, dependencies and environment remain unchanged. After relevant changes, rerun affected checks.
+- Report the behavior delivered, checks actually run and their results, plus unverified areas or blockers. A passing test run supports its tested scope, not a claim that all regressions are impossible.
+
+## Project-specific facts
+
+Before adopting, add or link the repository's authoritative setup instructions, exact validation commands and working directories, compatibility constraints, and critical paths. Do not replace existing project guidance with this generic template.
